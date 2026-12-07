@@ -1,245 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Circles</title>
-
-    <link rel="stylesheet" href="circles.css">
-
-    <script type="text/javascript" src="paper-full.js"></script>
-
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.1.2/howler.js"></script>
-
-    <script type="text/paperscript" canvas="myCanvas">
-
-        
-           
-            
-        var keyData = {
-            q: {
-                sound: new Howl({
-                    html5: true,
-                  src: ['sounds/bubbles.mp3']
-                }),
-                color: '#1abc9c'
-            },
-            w: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/clay.mp3']
-                }),
-                color: '#2ecc71'
-            },
-            e: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/confetti.mp3']
-                }),
-                color: '#3498db'
-            },
-            r: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/corona.mp3']
-                }),
-                color: '#9b59b6'
-            },
-                t: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/dotted-spiral.mp3']
-                }),
-                color: '#34495e'
-            },
-            y: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/flash-1.mp3']
-                }),
-                color: '#16a085'
-            },
-            u: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/flash-2.mp3']
-                }),
-                color: '#27ae60'
-            },
-            i: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/flash-3.mp3']
-                }),
-                color: '#2980b9'
-            },
-            o: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/glimmer.mp3']
-                }),
-                color: '#8e44ad'
-            },
-            p: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/moon.mp3']
-                }),
-                color: '#2c3e50'
-            },
-            a: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/pinwheel.mp3']
-                }),
-                color: '#f1c40f'
-            },
-            s: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/piston-1.mp3']
-                }),
-                color: '#e67e22'
-            },
-                d: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/piston-2.mp3']
-                }),
-                color: '#e74c3c'
-            },
-            f: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/prism-1.mp3']
-                }),
-                color: '#95a5a6'
-            },
-            g: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/prism-2.mp3']
-                }),
-                color: '#f39c12'
-            },
-            h: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/prism-3.mp3']
-                }),
-                color: '#d35400'
-            },
-            j: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/splits.mp3']
-                }),
-                color: '#1abc9c'
-            },
-            k: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/squiggle.mp3']
-                }),
-                color: '#2ecc71'
-            },
-            l: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/strike.mp3']
-                }),
-                color: '#3498db'
-            },
-            z: {
-                sound: new Howl({
-                    html5: true,
-                    src:['../../sounds/suspension.mp3']
-                }),
-                color: '#9b59b6'
-            },
-            x: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/timer.mp3']
-                }),
-                color: '#34495e'
-            },
-            c: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/ufo.mp3']
-                }),
-                color: '#16a085'
-            },
-            v: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/veil.mp3']
-                }),
-                color: '#27ae60'
-            },
-            b: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/wipe.mp3']
-                }),
-                color: '#2980b9'
-            },
-            n: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/zig-zag.mp3']
-                }),
-                color: '#8e44ad'
-            },
-            m: {
-                sound: new Howl({
-                    html5: true,
-                    src: ['../../sounds/moon.mp3']
-                }),
-                color: '#2c3e50'
-            }
-        }
-
-        
-        var circles = [];
-
-        function onKeyDown(event) {
-            if(keyData[event.key]){
-                var maxPoint = new Point(view.size.width, view.size.height);
-                var randomPoint = Point.random();
-                var point = maxPoint * randomPoint;
-                var newCircle = new Path.Circle(point, 500);
-                newCircle.fillColor = keyData[event.key].color;
-                keyData[event.key].sound.play();
-                circles.push(newCircle);
-    
-            }
-           
-            
-        }
-
-   
-
-     function onFrame(event) {
-       for(var i = 0; i < circles.length; i++){
-            circles[i].fillColor.hue += 1;
-            circles[i].scale(.9);
-       }
-    
-        
-    }
-
-    
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1122">
+  <meta name="description" content="Make beats with 26 clickable sound pads and live visuals.">
+  <title>Tapalot · Beat Playground</title>
+  <link rel="stylesheet" href="circles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-        
-    <canvas id="myCanvas" resize></canvas>
-
-    <script src="app.js"></script>
-
-  
+  <main>
+    <header>
+      <p class="eyebrow">INTERACTIVE SOUND LAB</p>
+      <h1>Tapalot<span>.</span></h1>
+      <p>Tap a pad or press any letter to make a beat.</p>
+    </header>
+    <section class="visualizer" aria-label="Beat visualizer">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="stage-label"><span aria-hidden="true"></span> LIVE VISUALIZER</div>
+      <p id="beat-status" role="status">Ready for your first beat</p>
+    </section>
+    <section class="controls" aria-label="Beat pads">
+      <div class="controls-heading"><h2>Sound pads</h2><span>26 SAMPLES</span></div>
+      <div id="pads"></div>
+      <noscript>Enable JavaScript to play the pads.</noscript>
+    </section>
+    <footer>Designed to play with sound on.</footer>
+  </main>
 </body>
 </html>

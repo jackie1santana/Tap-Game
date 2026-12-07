@@ -1,10 +1,24 @@
-canvas{
-    height: 100%;
-    width:100%;
-    background:black;
-}
-
-body, html{
-height:100%;
-margin:0;
-}
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #eef3ff; background: #0c1122; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 87% 4%, #30224f, transparent 37%), radial-gradient(ellipse at 4% 35%, #163b45, transparent 55%); }
+main { width: min(920px, 100% - 2rem); margin: auto; padding: clamp(1.7rem, 5vw, 4rem) 0 2rem; }
+.eyebrow, .stage-label, .controls-heading span { color: #a9edda; font: 650 .72rem/1 monospace; letter-spacing: .16em; }
+h1 { font-size: clamp(3.7rem, 11vw, 7.1rem); font-weight: 850; line-height: .9; margin: .35rem 0 .6rem; letter-spacing: -.09em; }
+h1 span { color: #77e5c1; }
+p, footer { color: #bdc8de; }
+.visualizer { position: relative; height: clamp(175px, 32vw, 300px); border: 1px solid #475574; border-radius: 20px; overflow: hidden; background: radial-gradient(ellipse at center, #182943, #0b1525 75%); }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-label { position: absolute; top: 1.1rem; left: 1.1rem; }
+.stage-label span { display: inline-block; width: .48rem; height: .48rem; border-radius: 50%; background: #77e5c1; box-shadow: 0 0 14px #77e5c1; margin-right: .35rem; }
+#beat-status { position: absolute; bottom: .9rem; left: 1.1rem; margin: 0; font-size: .88rem; }
+.controls { margin-top: .9rem; padding: .9rem; border: 1px solid #475574; border-radius: 20px; background: #111b2e; }
+.controls-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .7rem; }
+h2 { font-size: 1rem; margin: 0; }
+#pads { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: .4rem; }
+.pad { min-width: 0; min-height: 48px; border: 1px solid #536483; border-bottom: 3px solid var(--pad-color); border-radius: 8px; color: #f4f8ff; background: #1b2942; font: 700 1rem/1 monospace; cursor: pointer; touch-action: manipulation; }
+.pad:hover, .pad.is-hit { background: #344969; }
+.pad:focus-visible { outline: 2px solid #a9edda; outline-offset: 2px; }
+footer { margin: 1rem 0 0; text-align: right; font-size: .8rem; }
+@media (max-width: 680px) { #pads { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 410px) { #pads { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 360px) { #pads { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
